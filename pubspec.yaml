@@ -1,0 +1,44 @@
+name: mizan
+description: "Mizan (ميزان) - a financial manager for small businesses."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  sqflite: ^2.4.1
+  path: ^1.9.0
+  path_provider: ^2.1.5
+  sqflite_common_ffi: ^2.3.4   # Windows / Linux desktop (SQLite via FFI)
+  sqlite3_flutter_libs: ^0.5.0 # bundles sqlite3.dll / .so for desktop and tests
+  fl_chart: ^0.70.2
+  crypto: ^3.0.6               # PIN hashing
+  share_plus: ^10.1.4          # share CSV / backup files (phones)
+  file_picker: ^8.1.6          # choose a backup to restore
+  intl: ">=0.19.0 <1.0.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+
+# Generate launcher icons with:  dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/mizan_icon.png"
+  adaptive_icon_background: "#0E5E6F"
+  adaptive_icon_foreground: "assets/icon/mizan_icon_foreground.png"
+  remove_alpha_ios: true
