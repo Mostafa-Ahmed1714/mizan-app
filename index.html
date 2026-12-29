@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميزان | Mizan — تحكم كامل في مصاريفك وميزانيتك</title>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#071019',
+                            900: '#0A1622',
+                            800: '#0F202D',
+                            700: '#162C3D',
+                        },
+                        emerald: {
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                            glow: '#00C896',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0A1622;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(15, 32, 45, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.16);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 200, 150, 0.45);
+            box-shadow: 0 12px 32px -8px rgba(16, 185, 129, 0.18);
+            transform: translateY(-4px);
+        }
+        /* Subtle Grid Background */
+        .bg-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A1622;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #162C3D;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+        /* Modal animation */
+        .modal-enter {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-navy-900 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="bg-grid absolute inset-0 opacity-60"></div>
+        <div class="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-emerald-500/15 blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/2 -left-40 w-[450px] h-[450px] rounded-full bg-teal-600/10 blur-[130px]"></div>
+        <div class="absolute -bottom-40 right-1/3 w-[400px] h-[400px] rounded-full bg-emerald-600/10 blur-[120px]"></div>
+    </div>
+
+    <!-- ==================== 1. NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 border-b border-white/5 bg-navy-900/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo on the Right (RTL start) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border border-emerald-500/30 flex items-center justify-center shadow-lg shadow-emerald-500/10 group-hover:border-emerald-400/60 transition-colors">
+                        <!-- Custom Minimalist Balance Scale SVG Logo -->
+                        <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v18"/>
+                            <path d="M8 21h8"/>
+                            <path d="M4 7h16"/>
+                            <path d="M4 7l-2.5 6.5a3 3 0 0 0 5 0L4 7z"/>
+                            <path d="M20 7l-2.5 6.5a3 3 0 0 0 5 0L20 7z"/>
+                            <circle cx="12" cy="7" r="1.5" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-xl font-extrabold tracking-tight text-white">ميزان</span>
+                        <span class="text-[11px] font-semibold tracking-widest text-emerald-400 uppercase">Mizan</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+                    <a href="#features" class="hover:text-emerald-400 transition-colors">المميزات</a>
+                    <a href="#overview" class="hover:text-emerald-400 transition-colors">نظرة عامة</a>
+                    <a href="#install" class="hover:text-emerald-400 transition-colors">طريقة التثبيت</a>
+                </nav>
+
+                <!-- CTA Button on the Left (RTL end) -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openDownloadModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-navy-950 font-bold text-sm shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all active:scale-95">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>تحميل APK</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="overview" class="relative pt-14 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>تطبيق Flutter ذكي • يعمل 100% بدون إنترنت</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.2] tracking-tight">
+                        تطبيق <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-300 via-emerald-400 to-teal-300">ميزان</span> — تحكم كامل في مصاريفك وميزانيتك
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        رفيقك الشخصي لإدارة المال بذكاء وبساطة. سجّل دخلك ومصاريفك اليومية، تابع أهداف الادخار، واستعرض تقارير ورسوم بيانية تفاعلية مع خصوصية تامة — جميع بياناتك محفوظة محلياً على جهازك ومحمية برمز PIN.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
+                        <button onclick="openDownloadModal()" class="w-full sm:w-auto group relative inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-navy-950 font-extrabold text-base shadow-xl shadow-emerald-500/25 hover:shadow-emerald-400/40 transition-all active:scale-95">
+                            <svg class="w-6 h-6 transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <div class="flex flex-col items-start text-right leading-tight">
+                                <span>تحميل التطبيق (Android APK)</span>
+                                <span class="text-[11px] font-bold text-navy-900/80">الإصدار v1.0.0 • مجاني بالكامل</span>
+                            </div>
+                        </button>
+
+                        <a href="#features" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-navy-800/80 hover:bg-navy-700 border border-white/10 hover:border-emerald-500/30 text-white font-bold text-base transition-all">
+                            <span>شاهد المميزات</span>
+                            <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Trust Mini-Badges -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-4 text-xs sm:text-sm text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>بدون إعلانات أو تتبع</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span>حماية برمز PIN</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                            <span>قاعدة بيانات SQLite محلية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Phone Mockup -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-[300px] sm:w-[325px] animate-float">
+                        <!-- Glow behind phone -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-500/25 via-teal-400/15 to-transparent rounded-[3rem] blur-2xl -z-10"></div>
+
+                        <!-- Phone Outer Frame -->
+                        <div class="rounded-[2.8rem] p-3 bg-gradient-to-b from-slate-700/80 via-navy-800 to-slate-800/90 shadow-2xl border border-white/15">
+                            <!-- Phone Screen -->
+                            <div class="rounded-[2.2rem] bg-navy-950 overflow-hidden border border-white/5 relative">
+                                
+                                <!-- Status Bar & Notch -->
+                                <div class="flex items-center justify-between px-6 pt-3 pb-2 text-[11px] text-slate-400">
+                                    <span class="font-bold text-white">9:41</span>
+                                    <div class="w-20 h-4 bg-black rounded-full"></div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-3 h-2 rounded-sm border border-slate-400 inline-block relative">
+                                            <span class="absolute inset-[1px] bg-emerald-400 rounded-[1px]"></span>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- App Header -->
+                                <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-[11px] text-slate-400">أهلاً بك 👋</p>
+                                        <h3 class="text-sm font-extrabold text-white">لوحة التحكم</h3>
+                                    </div>
+                                    <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 3v18"/><path d="M8 21h8"/><path d="M4 7h16"/>
+                                            <path d="M4 7l-2 5a2.5 2.5 0 0 0 4 0L4 7z"/>
+                                            <path d="M20 7l-2 5a2.5 2.5 0 0 0 4 0L20 7z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Total Balance Card -->
+                                <div class="px-4">
+                                    <div class="rounded-2xl p-4 bg-gradient-to-br from-emerald-600 via-emerald-700 to-navy-800 border border-emerald-400/30 shadow-lg shadow-emerald-900/40 relative overflow-hidden">
+                                        <div class="absolute -left-6 -top-6 w-24 h-24 rounded-full bg-white/10 blur-xl"></div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-[11px] text-emerald-100/90 font-medium">إجمالي الرصيد الحالي</span>
+                                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-white font-bold">يناير 2026</span>
+                                        </div>
+                                        <div class="text-2xl font-black text-white tracking-wide mb-3">14,850.00 <span class="text-xs font-semibold text-emerald-200">ج.م</span></div>
+                                        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/15">
+                                            <div class="flex items-center gap-2">
+                                                <span class="w-6 h-6 rounded-lg bg-emerald-400/20 flex items-center justify-center text-emerald-200 text-xs">↑</span>
+                                                <div>
+                                                    <p class="text-[10px] text-emerald-100/80">الدخل</p>
+                                                    <p class="text-xs font-bold text-white">22,500</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <span class="w-6 h-6 rounded-lg bg-rose-400/20 flex items-center justify-center text-rose-200 text-xs">↓</span>
+                                                <div>
+                                                    <p class="text-[10px] text-emerald-100/80">المصاريف</p>
+                                                    <p class="text-xs font-bold text-white">7,650</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mini Bar Chart Widget -->
+                                <div class="px-4 mt-3.5">
+                                    <div class="rounded-2xl p-3.5 bg-navy-900/90 border border-white/5">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="text-xs font-bold text-white">الدخل والمصاريف</span>
+                                            <div class="flex items-center gap-2 text-[10px]">
+                                                <span class="flex items-center gap-1 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>دخل</span>
+                                                <span class="flex items-center gap-1 text-rose-400"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>مصروف</span>
+                                            </div>
+                                        </div>
+                                        <!-- Bars -->
+                                        <div class="flex items-end justify-between gap-2 h-20 px-1">
+                                            <div class="flex flex-col items-center gap-1 flex-1">
+                                                <div class="flex items-end gap-0.5 h-16 w-full justify-center">
+                                                    <div class="w-2 bg-emerald-400 rounded-t-sm h-[65%] transition-all hover:h-[75%]"></div>
+                                                    <div class="w-2 bg-rose-400/80 rounded-t-sm h-[35%]"></div>
+                                                </div>
+                                                <span class="text-[9px] text-slate-500">س</span>
+                                            </div>
+                                            <div class="flex flex-col items-center gap-1 flex-1">
+                                                <div class="flex items-end gap-0.5 h-16 w-full justify-center">
+                                                    <div class="w-2 bg-emerald-400 rounded-t-sm h-[85%]"></div>
+                                                    <div class="w-2 bg-rose-400/80 rounded-t-sm h-[50%]"></div>
+                                                </div>
+                                                <span class="text-[9px] text-slate-500">ح</span>
+                                            </div>
+                                            <div class="flex flex-col items-center gap-1 flex-1">
+                                                <div class="flex items-end gap-0.5 h-16 w-full justify-center">
+                                                    <div class="w-2 bg-emerald-400 rounded-t-sm h-[55%]"></div>
+                                                    <div class="w-2 bg-rose-400/80 rounded-t-sm h-[40%]"></div>
+                                                </div>
+                                                <span class="text-[9px] text-slate-500">ن</span>
+                                            </div>
+                                            <div class="flex flex-col items-center gap-1 flex-1">
+                                                <div class="flex items-end gap-0.5 h-16 w-full justify-center">
+                                                    <div class="w-2 bg-emerald-400 rounded-t-sm h-[95%]"></div>
+                                                    <div class="w-2 bg-rose-400/80 rounded-t-sm h-[30%]"></div>
+                                                </div>
+                                                <span class="text-[9px] text-slate-500">ث</span>
+                                            </div>
+                                            <div class="flex flex-col items-center gap-1 flex-1">
+                                                <div class="flex items-end gap-0.5 h-16 w-full justify-center">
+                                                    <div class="w-2 bg-emerald-400 rounded-t-sm h-[75%]"></div>
+                                                    <div class="w-2 bg-rose-400/80 rounded-t-sm h-[45%]"></div>
+                                                </div>
+                                                <span class="text-[9px] text-slate-500">ر</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Savings Goal Progress Bar -->
+                                <div class="px-4 mt-3.5 pb-4">
+                                    <div class="rounded-2xl p-3.5 bg-navy-900/90 border border-white/5">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <div class="flex items-center gap-2">
+                                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-400">
+                                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                                                </span>
+                                                <div>
+                                                    <p class="text-[11px] font-bold text-white">هدف الادخار الشهري</p>
+                                                    <p class="text-[10px] text-slate-400">تم تحقيق 75% من الهدف</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs font-extrabold text-emerald-400">75%</span>
+                                        </div>
+                                        <div class="w-full h-2 bg-navy-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-l from-emerald-400 to-teal-500 rounded-full w-3/4"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom App Nav Mock -->
+                                <div class="px-5 py-2.5 bg-navy-900 border-t border-white/5 flex items-center justify-between text-slate-500">
+                                    <div class="flex flex-col items-center text-emerald-400">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                                        <span class="text-[9px] font-bold mt-0.5">الرئيسية</span>
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                                        <span class="text-[9px] mt-0.5">اليومية</span>
+                                    </div>
+                                    <div class="w-8 h-8 rounded-full bg-emerald-500 text-navy-950 flex items-center justify-center font-black text-lg shadow-lg shadow-emerald-500/30 -mt-3">+</div>
+                                    <div class="flex flex-col items-center">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                                        <span class="text-[9px] mt-0.5">التقارير</span>
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                        <span class="text-[9px] mt-0.5">الإعدادات</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. FEATURES GRID ==================== -->
+    <section id="features" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-emerald-400 font-bold text-sm tracking-wide">لماذا تطبيق ميزان؟</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 mb-4">كل ما تحتاجه لإدارة مالك في مكان واحد</h2>
+                <p class="text-slate-400 text-base">تم تصميم التطبيق بعناية باستخدام Flutter ليكون سريعاً، سلساً، ويمنحك رؤية واضحة لوضعك المالي في ثوانٍ.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Feature 1 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">لوحة تحكم ذكية</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">ملخص فوري للرصيد، إجمالي الدخل، والمصاريف بتصميم أنيق يسهل عليك متابعة وضعك المالي بلمحة واحدة.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">تسجيل سريع لليومية والمعاملات</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">أضف معاملاتك في ثوانٍ مع تصنيف تلقائي وفلاتر بحث متقدمة لإدارة يوميتك المالية بكل سهولة ومرونة.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">تقارير ورسوم بيانية تفاعلية</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">رسوم دائرية وأعمدة مقارنة توضح لك توزيع مصاريفك حسب الفئة والفترة الزمنية لتتخذ قرارات مالية أذكى.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">تتبع الأهداف والمعاملات المتكررة</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">حدد أهداف الادخار وتابع نسبة التقدم نحوها، ونظم اشتراكاتك الشهرية والفواتير المتكررة تلقائياً دون نسيان.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">خصوصية وأمان 100%</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">بياناتك محفوظة محلياً على جهازك فقط بدون أي خوادم خارجية أو اتصال بالإنترنت، ومحمية برمز PIN مشفّر.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">تصدير واسترجاع البيانات</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">خذ نسخة احتياطية من سجلاتك المالية أو استعدها في أي وقت بضغطة زر لضمان عدم فقدان بياناتك أبداً.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. HOW TO INSTALL SECTION ==================== -->
+    <section id="install" class="py-20 relative border-t border-white/5 bg-navy-950/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-emerald-400 font-bold text-sm tracking-wide">خطوات بسيطة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2 mb-4">طريقة تثبيت التطبيق على Android</h2>
+                <p class="text-slate-400 text-base">بما أن التحميل يتم مباشرة بصيغة APK، اتبع هذه الخطوات الثلاث البسيطة لتشغيل التطبيق في أقل من دقيقة.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="glass-card rounded-2xl p-7 text-center relative">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-navy-950 font-black text-2xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-500/30">
+                        1
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">اضغط على زر التحميل</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">قم بتحميل ملف <span class="text-emerald-300 font-semibold">mizan-v1.0.0.apk</span> مباشرة إلى هاتفك الأندرويد.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-card rounded-2xl p-7 text-center relative">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-navy-950 font-black text-2xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-500/30">
+                        2
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">اسمح بالتثبيت من مصادر غير معروفة</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">عند فتح الملف، وافق على السماح للمتصفح أو مدير الملفات بتثبيت التطبيقات الخارجية.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-card rounded-2xl p-7 text-center relative">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-navy-950 font-black text-2xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-500/30">
+                        3
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">ثبّت التطبيق وابدأ التنظيم</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">اضغط على "تثبيت" ثم افتح تطبيق ميزان وابدأ في تنظيم مصاريفك وأهدافك المالية فوراً.</p>
+                </div>
+            </div>
+
+            <!-- Final CTA Banner -->
+            <div class="mt-14 glass-card rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden border-emerald-500/30">
+                <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-transparent to-teal-500/10 pointer-events-none"></div>
+                <h3 class="text-2xl sm:text-3xl font-black text-white mb-3 relative">جاهز تبدأ رحلتك نحو تحكم مالي أفضل؟</h3>
+                <p class="text-slate-300 text-sm sm:text-base mb-6 max-w-xl mx-auto relative">حمّل تطبيق ميزان الآن واستمتع بتجربة إدارة مالية سريعة، آمنة، وبدون أي تعقيد.</p>
+                <button onclick="openDownloadModal()" class="relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-navy-950 font-extrabold text-base shadow-xl shadow-emerald-500/25 transition-all active:scale-95">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>تحميل تطبيق ميزان (APK)</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. FOOTER ==================== -->
+    <footer class="border-t border-white/5 bg-navy-950 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- Brand & Copyright -->
+                <div class="flex flex-col items-center md:items-start gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v18"/><path d="M8 21h8"/><path d="M4 7h16"/>
+                            <path d="M4 7l-2.5 6.5a3 3 0 0 0 5 0L4 7z"/>
+                            <path d="M20 7l-2.5 6.5a3 3 0 0 0 5 0L20 7z"/>
+                        </svg>
+                        <span class="font-extrabold text-white text-lg">ميزان | Mizan</span>
+                    </div>
+                    <p class="text-xs text-slate-500">© 2026 تطبيق ميزان | Mizan. جميع الحقوق محفوظة.</p>
+                </div>
+
+                <!-- Developer Credit -->
+                <div class="text-center">
+                    <p class="text-sm text-slate-300 font-semibold">
+                        تم التطوير بواسطة <span class="text-emerald-400">مصطفى أحمد</span> — مطور تطبيقات Flutter
+                    </p>
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex items-center gap-3">
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-navy-800 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-500/40 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-navy-800 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-500/40 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== DOWNLOAD APK MODAL ==================== -->
+    <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="modal-enter relative w-full max-w-md rounded-3xl bg-navy-800 border border-emerald-500/30 p-6 sm:p-7 shadow-2xl">
+            <!-- Close Button -->
+            <button onclick="closeDownloadModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+
+            <div class="flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-white mb-1">تحميل تطبيق ميزان (APK)</h3>
+                <p class="text-xs text-emerald-400 font-semibold mb-4">الإصدار v1.0.0 • متوافق مع Android 7.0 فأعلى</p>
+
+                <div class="w-full rounded-2xl bg-navy-900/90 border border-white/10 p-4 text-right text-xs text-slate-300 leading-relaxed mb-5 space-y-2">
+                    <p class="font-bold text-white flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        ملاحظة للمطور (لإضافة رابط التحميل الفعلي):
+                    </p>
+                    <p>افتح ملف <code class="px-1.5 py-0.5 rounded bg-navy-800 text-emerald-300 font-mono">index.html</code> واستبدل قيمة المتغير <code class="px-1.5 py-0.5 rounded bg-navy-800 text-emerald-300 font-mono">APK_DOWNLOAD_URL</code> برابط GitHub Release أو Google Drive المباشر لملف التطبيق.</p>
+                </div>
+
+                <!-- Action Button -->
+                <a id="directDownloadLink" href="#download-ready" onclick="handleDownloadClick(event)" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-navy-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition-all active:scale-95">
+                    <span>بدء التحميل الآن</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/><path d="M12 5l-7 7 7 7"/>
+                    </svg>
+                </a>
+
+                <p id="downloadFeedback" class="hidden mt-3 text-xs font-semibold text-emerald-400">
+                    تم تجهيز الرابط بنجاح! أضف رابط APK الفعلي في الكود ليبدأ التحميل المباشر.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ضع رابط تحميل ملف APK الفعلي هنا (مثل رابط GitHub Releases أو Google Drive)
+        const APK_DOWNLOAD_URL = "";
+
+        const modal = document.getElementById('downloadModal');
+        const directLink = document.getElementById('directDownloadLink');
+        const feedback = document.getElementById('downloadFeedback');
+
+        function openDownloadModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            feedback.classList.add('hidden');
+        }
+
+        function closeDownloadModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function handleDownloadClick(e) {
+            if (APK_DOWNLOAD_URL && APK_DOWNLOAD_URL.trim() !== "") {
+                directLink.setAttribute('href', APK_DOWNLOAD_URL);
+                directLink.setAttribute('target', '_blank');
+                directLink.setAttribute('rel', 'noopener noreferrer');
+            } else {
+                e.preventDefault();
+                feedback.classList.remove('hidden');
+            }
+        }
+
+        // إغلاق النافذة عند الضغط خارجها أو على زر Escape
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDownloadModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeDownloadModal();
+            }
+        });
+    </script>
+</body>
+</html>
